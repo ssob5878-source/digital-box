@@ -3,3 +3,18 @@
 
 /* Digital Box launch palette and bundle offer. */
 .dbx-bundle{border-color:#d4af37!important;box-shadow:0 0 0 1px #d4af3745,0 12px 36px #0004}.dbx-old-price{display:block;font-size:.8rem;color:#b4b0a7;text-decoration:line-through}.dbx-bundle h3{color:#f5e8b5}
+
+/* Product photography: gentle float, depth, zoom and light drift. */
+@keyframes productCinematicFlow {
+  0%,100% { transform: perspective(1100px) translate3d(0,0,0) scale(1.035); filter: brightness(.97) saturate(.98); }
+  36% { transform: perspective(1100px) translate3d(-.45%,-.65%,0) scale(1.055); filter: brightness(1.025) saturate(1.02); }
+  72% { transform: perspective(1100px) translate3d(.45%,.38%,0) scale(1.07); filter: brightness(1.04) saturate(1.035); }
+}
+.animate-product-cinematic {
+  transform-origin: center;
+  animation: 18s cubic-bezier(.4,0,.2,1) infinite alternate productCinematicFlow;
+  will-change: transform, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-product-cinematic { animation: none !important; transform: none !important; filter: none !important; will-change: auto; }
+}
