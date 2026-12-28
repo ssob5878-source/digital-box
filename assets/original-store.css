@@ -47,3 +47,4 @@
 @media (prefers-reduced-motion: reduce) {
   .card-sheen img:not(.animate-product-cinematic) { animation-duration: 12s; will-change: auto; }
 }
+.dbx-hero-backdrop{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%)}
