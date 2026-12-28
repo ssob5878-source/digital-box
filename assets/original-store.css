@@ -33,3 +33,17 @@
   header > .max-w-6xl > a:first-child { gap: .375rem; }
   header > .max-w-6xl > a:first-child > span { font-size: .9rem !important; }
 }
+
+/* Service card photography needs motion too. */
+@keyframes serviceCinematicFlow {
+  0%,100% { transform: translate3d(0,0,0) scale(1.025); filter: brightness(.99) saturate(1); }
+  50% { transform: translate3d(-1.6%,-1.2%,0) scale(1.105) rotate(-.35deg); filter: brightness(1.05) saturate(1.04); }
+}
+.card-sheen img:not(.animate-product-cinematic) {
+  transform-origin: center;
+  animation: 5.4s ease-in-out infinite alternate serviceCinematicFlow;
+  will-change: transform, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-sheen img:not(.animate-product-cinematic) { animation-duration: 12s; will-change: auto; }
+}
