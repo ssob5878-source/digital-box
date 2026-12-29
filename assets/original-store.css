@@ -57,12 +57,60 @@ img.animate-hero-pan[src*="/cover-0"]{filter:blur(26px) brightness(.43)}
 .justify-end:has(> div img[src*="/cover-0"]){padding-top:100%;flex:none;background:#17120e}
 .justify-end:has(> div.opacity-100 img[src*="/cover-0"]) > .pointer-events-none{background:none}
 [aria-roledescription="carousel"] .opacity-100:has(> img[src*="/cover-0"]){height:auto;aspect-ratio:1;bottom:auto}
-img[src*="/cover-0"]:is(.animate-product-cinematic,.animate-ken-burns){animation-name:dbxCoverFlow;transform-origin:50% 38%}
-@keyframes dbxCoverFlow{
-  0%,100%{transform:scale(1);filter:brightness(1)}
-  38%{transform:translate3d(-.65%,-.5%,0) scale(1.034);filter:brightness(1.035) saturate(1.04)}
-  72%{transform:translate3d(.65%,.45%,0) scale(1.045);filter:brightness(1.02) saturate(1.025)}
-}
 html:not([data-dbx-light]) article.card-sheen{border-color:#8c6a38}
 article.card-sheen [class~="aspect-[4/3]"] > .pointer-events-none{opacity:.16}
 html[data-dbx-light] article.card-sheen button[class~="bg-[#0d0d0d]/60"]{background:#f1e7d7;color:#30271f;border-color:#ac8957}
+
+/* Anchor near the bilingual heading. Keep all four edges covered during pans. */
+@media (prefers-reduced-motion:no-preference) {
+  img.animate-product-cinematic[src*="/cover-0"] {
+    --drift:-1.25%;
+    --return:1.2%;
+    transform-origin:44% 27%;
+    animation:dbxDrift 6.4s ease-in-out infinite;
+    will-change:transform;
+  }
+  img.animate-product-cinematic:is([src*="fabric-"],[src*="smart-dashboard"],[src*="digital-box-bundle"]) {
+    --drift:1.25%;
+    --return:-1.2%;
+    animation-duration:7s;
+    animation-delay:-1.6s;
+  }
+  img.animate-product-cinematic:is([src*="ecommerce-"],[src*="personal-finance"]) {
+    animation-direction:reverse;
+    animation-delay:-2.8s;
+  }
+  @keyframes dbxDrift {
+    0%,100% {transform:translate3d(0,0,0) scale(1)}
+    36% {transform:translate3d(var(--drift),-.65%,0) scale(1.046)}
+    70% {transform:translate3d(var(--return),.65%,0) scale(1.061)}
+  }
+  [aria-roledescription="carousel"] img.animate-ken-burns[src*="/cover-0"] {
+    transform-origin:40% 25%;
+    animation:dbxHeroGlide 5.6s cubic-bezier(.36,0,.36,1) infinite alternate;
+  }
+  [aria-roledescription="carousel"] img.animate-ken-burns-paused {animation-play-state:paused!important}
+  @keyframes dbxHeroGlide {
+    0% {transform:translate3d(-.5%,0,0) scale(1.014)}
+    55% {transform:translate3d(1.55%,.6%,0) scale(1.064)}
+    100% {transform:translate3d(-1.15%,-.45%,0) scale(1.082)}
+  }
+  .btn-sheen::after {
+    background:linear-gradient(105deg,transparent 30%,#fff6dd22 42%,#fff9e97a 50%,#fff6dd22 58%,transparent 70%);
+    animation:dbxGlint 5.2s ease-in-out infinite;
+  }
+  article:nth-child(even) .btn-sheen::after {animation-delay:-2.6s}
+  @keyframes dbxGlint {
+    0%,65% {transform:translateX(-100%)}
+    94%,100% {transform:translateX(100%)}
+  }
+  article.card-sheen.reveal-stagger {
+    transition-duration:.64s;
+    transition-delay:min(var(--stagger-delay,0s),.18s);
+  }
+  article.card-sheen.reveal-stagger.reveal-pending {opacity:0;transform:translateY(22px)}
+  @media(max-width:639px){article.card-sheen.reveal-stagger{transition-delay:0s}}
+}
+@media(prefers-reduced-motion:reduce){
+  .card-sheen img,.animate-product-cinematic{animation:none!important;will-change:auto}
+}
