@@ -1,4 +1,4 @@
-// storefront build: 20261228-r14
+// storefront build: 20261229-r15
 const storefrontPages = new Set(['./', './index.html'].map(p => new URL(p, self.registration.scope).pathname));
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));

@@ -50,3 +50,16 @@
 .dbx-hero-backdrop{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%)}
 
 .line-clamp-2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+[class~="aspect-[4/3]"]:has(img[src*="/cover-0"]){aspect-ratio:1}
+img.animate-hero-pan[src*="/cover-0"]{filter:blur(26px) brightness(.43)}
+[aria-roledescription="carousel"] img[src*="/cover-0"]{object-fit:contain;object-position:center top;background:#17120e}
+.justify-end:has(> div img[src*="/cover-0"]){padding-top:100%;flex:none;background:#17120e}
+.justify-end:has(> div.opacity-100 img[src*="/cover-0"]) > .pointer-events-none{background:none}
+[aria-roledescription="carousel"] .opacity-100:has(> img[src*="/cover-0"]){height:auto;aspect-ratio:1;bottom:auto}
+img[src*="/cover-0"]:is(.animate-product-cinematic,.animate-ken-burns){animation-name:dbxCoverFlow;transform-origin:50% 38%}
+@keyframes dbxCoverFlow{
+  0%,100%{transform:scale(1);filter:brightness(1)}
+  38%{transform:translate3d(-.65%,-.5%,0) scale(1.034);filter:brightness(1.035) saturate(1.04)}
+  72%{transform:translate3d(.65%,.45%,0) scale(1.045);filter:brightness(1.02) saturate(1.025)}
+}
